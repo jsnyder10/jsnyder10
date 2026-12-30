@@ -15,7 +15,7 @@
 
 ## Summary
 
-I flew as an Electronic Warfare Officer on the RC-135S Cobra Ball for twelve years, finishing as Chief Evaluator and Wing Innovation Director, and now serve as a staff officer at Sixteenth Air Force. Over the same period I taught myself to program and built four full-stack products that are live today.
+I flew as an Electronic Warfare Officer on the RC-135S Cobra Ball for twelve years, finishing as Chief Evaluator and Wing Innovation Director, and now serve as a staff officer at Sixteenth Air Force. Over the same period I taught myself to program and built four full-stack products that are live today, including a three-year sabbatical (2023–2026) spent building software full-time.
 
 I know what the operator in the seat needs from software, and I can build it: requirements, data model, API, web and mobile clients, deployment, and on-call.
 
@@ -26,9 +26,11 @@ I know what the operator in the seat needs from software, and I can build it: re
 
 ---
 
-## Air Force (2011–Present)
+## Air Force (2011–2026)
 
-**Staff Officer, Sixteenth Air Force** — current assignment
+**Staff Officer, Sixteenth Air Force (2026)** — current assignment
+
+**Sabbatical (2023–2026)** — full-time software engineering; see below
 
 **Electronic Warfare Officer, RC-135S Cobra Ball (2011–2023)**
 
@@ -44,7 +46,7 @@ I know what the operator in the seat needs from software, and I can build it: re
 
 ## Software — Founder & Lead Engineer (2018–Present)
 
-Designed, built, and operate four production applications. I own each one end to end: customer conversations, data model, API, web and mobile clients, infrastructure, and incident response. On Factiii and GreaseMoto I also led a small team of contributing developers: scoping their work, reviewing it, and merging it.
+Part-time alongside flying from 2018, then full-time during a 2023–2026 sabbatical from the Air Force. Designed, built, and operate four production applications. I own each one end to end: customer conversations, data model, API, web and mobile clients, infrastructure, and incident response. On Factiii and GreaseMoto I also led a small team of contributing developers: scoping their work, reviewing it, and merging it.
 
 | Project | What it is | Live | Notable engineering |
 |---------|------------|------|---------------------|
