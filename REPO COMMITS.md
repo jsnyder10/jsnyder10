@@ -1,54 +1,36 @@
-# Command to get the total lines of code contributed by each author in the repository
-git log --all --pretty='%an <%ae>' --numstat | awk '
-  $0 ~ /<[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}>$/ { author = $0; sub(/.* </, "<", author); next }
-  /^[0-9-]+[[:space:]]+[0-9-]+[[:space:]]+/ {
-    if ($1 != "-") added += $1
-    if ($2 != "-") deleted += $2
-    lines[author] += added + deleted
-    added = deleted = 0
-  }
+# Contribution share by repository
+
+Share of changed lines (added + deleted) across all branches, merge commits
+excluded. Measured 2026-12-30.
+
+These are raw `git` numbers. They include lockfiles, generated code, and
+vendored files, so read them as a rough share of the work, not as a count of
+hand-written code. Other contributors are shown as a group; their names and
+addresses are not listed here.
+
+| Repository | Total changed lines | Jon Snyder | Other contributors | Bots |
+| --- | ---: | ---: | ---: | ---: |
+| factiii.com | 5,605,742 | 59.46% (3,333,034) | 39.08% (2,190,758), 8 people | 1.46% |
+| greasemoto.com | 4,528,094 | 95.00% (4,301,480) | 5.00% (226,603), 3 people | 0.00% |
+| link3d.io | 1,054,081 | 67.61% (712,670) | 32.39% (341,403), 4 people | 0.00% |
+| taptrack.io (web) | 1,974,555 | 39.59% (781,661) | 60.41% (1,192,894), 1 person | — |
+| taptrack.io (mobile) | 92,400 | 30.20% (27,909) | 69.80% (64,491), 1 person | — |
+
+## How it is measured
+
+Run this in a repository. Set `ME` to a pattern that matches your own commit
+addresses. It prints your share and the combined share of everyone else, and
+never prints an address.
+
+```sh
+ME='jsnyder10|jons-Mac'
+git log --all --no-merges --pretty='@%ae' --numstat | awk -v me="$ME" '
+  /^@/ { mine = ($0 ~ me); next }
+  /^[0-9]+\t[0-9]+\t/ { n = $1 + $2; total += n; if (mine) own += n }
   END {
-    total = 0
-    for (a in lines) total += lines[a]
-    if (total == 0) { print "No lines tracked — repo might have binary files or bad history"; exit }
-    print "Total tracked lines (added + modified): " total
-    print "──────────────────────────────────────────────"
-    for (a in lines) {
-      perc = lines[a] / total * 100
-      printf "%.2f%%  %8d lines  %s\n", perc, lines[a], a
-    }
-  }' | sort -nr
-
-factiii.com
-  58.33%   1465940 lines  <jsnyder10@gmail.com>
-11.18%    280988 lines  <hm754831@gmail.com>
-8.19%    205929 lines  <89443652+parik36@users.noreply.github.com>
-7.75%    194734 lines  <90836930+AmnaZahoor11@users.noreply.github.com>
-6.64%    166773 lines  <yashgouravkar@gmail.com>
-5.79%    145516 lines  <72254541+Hammad69275@users.noreply.github.com>
-1.19%     29996 lines  <parik36@icloud.com>
-0.74%     18698 lines  <144723498+devhuzaiffa@users.noreply.github.com>
-0.18%      4595 lines  <29817246+saketsarin@users.noreply.github.com>
-Total tracked lines (added + modified): 2513233
-0.00%        64 lines  <devhammad2@gmail.com>
-
-greasemoto.com
-90.14%   1842624 lines  <jsnyder10@gmail.com>
-7.56%    154568 lines  <sarinsaket@gmail.com>
-2.17%     44425 lines  <hm754831@gmail.com>
-0.12%      2472 lines  <shubhhampgit02@gmail.com>
-0.01%       117 lines  <162743085+RealBusinessInc@users.noreply.github.com>
-Total tracked lines (added + modified): 2044206
-
-link3d.io
-83.27%    436166 lines  <jsnyder10@gmail.com>
-16.73%     87638 lines  <hm754831@gmail.com>
-Total tracked lines (added + modified): 523804
-
-taptrack.io
-66.88%    232037 lines  <jsnyder10@gmail.com>
-18.00%     62452 lines  <farhan.asghar@softcircles.org>
-7.77%     26949 lines  <bdsolar.solutions@gmail.com>
-4.36%     15134 lines  <carter@link3d.io>
-2.99%     10363 lines  <hm754831@gmail.com>
-Total tracked lines (added + modified): 346935
+    if (!total) { print "No lines tracked"; exit }
+    printf "Total changed lines: %d\n", total
+    printf "Mine:   %6.2f%%  %d\n", own / total * 100, own
+    printf "Others: %6.2f%%  %d\n", (total - own) / total * 100, total - own
+  }'
+```
