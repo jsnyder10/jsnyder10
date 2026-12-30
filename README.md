@@ -62,11 +62,11 @@ Part-time alongside flying from 2018, then full-time during a 2023–2026 sabbat
 - **Payments and payroll:** idempotent Stripe webhook processing for subscriptions, refunds, and invoices; Gusto employee sync and time-entry creation.
 - **Auth:** my own open-source library, [`@factiii/auth`](https://github.com/factiii/auth): rolling JWT sessions, OAuth, passkeys and 2FA, used in production by Factiii.
 - **AI:** LLM function calling with per-request token accounting.
-- **Operations:** Docker multi-stage builds, Nginx with automated certificate renewal, AWS hosting, database migrations rehearsed against a copy of production before release, integration tests with Jest and Supertest, and a public status page checked every two minutes ([status.factiii.com](https://status.factiii.com)).
+- **Operations:** Docker multi-stage builds, Nginx with automated certificate renewal, AWS hosting, database migrations rehearsed against a copy of production before release, integration tests with Jest and Supertest, and a public status page checked every two minutes ([status.factiii.com](https://status.factiii.com)). The open-source packages release from CI through npm trusted publishing, with a dependency audit that fails the build on any finding.
 
 ### Open source
 
-Public code from the Factiii organization that I wrote or maintain:
+Public code from the [Factiii organization](https://github.com/factiii) that I wrote and maintain. Each package has its own repository, CI and release pipeline, and [factiii.io](https://factiii.io) shows the current version and status of each:
 
 - [factiii/auth](https://github.com/factiii/auth) — authentication library for tRPC: JWT sessions, OAuth, passkeys, TOTP 2FA and email sign-in, with Prisma and Drizzle adapters. Published as [`@factiii/auth`](https://www.npmjs.com/package/@factiii/auth)
 - [factiii/runner](https://github.com/factiii/runner) — run coding agents on your own computer and steer them from the web or a phone (MIT). Published as [`@factiii/runner`](https://www.npmjs.com/package/@factiii/runner)
